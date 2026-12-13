@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYCLE HUB | Ride Better. Live Better.</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+/* HOME MEMBERSHIP PREVIEW ONLY */
+.membership-preview {
+  margin: 45px 0;
+  padding: 45px 22px;
+  color: #fff;
+  background: linear-gradient(135deg,#06152E,#030B18);
+  border: 1px solid rgba(0,184,255,.22);
+  border-radius: 20px;
+  text-align: center;
+}
+.membership-preview * { box-sizing: border-box; }
+.membership-preview .preview-tag {
+  color: #00B8FF;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.membership-preview h2 {
+  color: #fff;
+  font-size: clamp(23px,4vw,32px);
+  font-weight: 900;
+  margin: 12px 0;
+}
+.membership-preview .preview-subtitle {
+  color: #AAB8CC;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 auto 25px;
+}
+.preview-plans {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 14px;
+  max-width: 950px;
+  margin: auto;
+}
+.preview-plan {
+  padding: 20px 12px;
+  background: #0B1D37;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 13px;
+}
+.preview-plan h3 {
+  color: #fff;
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+.preview-plan strong {
+  display: block;
+  color: #00B8FF;
+  font-size: 25px;
+  font-weight: 900;
+}
+.preview-plan small {
+  display: block;
+  color: #AAB8CC;
+  font-size: 10px;
+  margin-top: 5px;
+}
+.preview-plan.recommended {
+  border-color: #D4AF37;
+}
+.preview-plan.recommended strong {
+  color: #D4AF37;
+}
+.preview-note {
+  color: #AAB8CC;
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 22px auto 0;
+}
+.preview-button {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 14px 25px;
+  background: #D4AF37;
+  color: #06152E;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+.preview-button:hover {
+  background: #00B8FF;
+}
+@media(max-width:750px) {
+  .preview-plans {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:420px) {
+  .membership-preview { padding: 35px 13px; }
+  .preview-plan { padding: 17px 8px; }
+  .preview-plan h3 { font-size: 12px; }
+  .preview-plan strong { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">CYCLE<span>HUB</span></a>
+
+  <button class="menu-toggle" id="menuToggle"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav id="mainNav">
+    <a href="index.html">HOME</a>
+    <a href="#categories">CATEGORIES</a>
+    <a href="membership.html">MEMBERSHIP</a>
+    <a href="admin.html">ADMIN</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">WELCOME TO CYCLE HUB</p>
+  <h1>RIDE BETTER.<br><span>LIVE BETTER.</span></h1>
+  <p>Discover your perfect ride. Quality bicycles. Better experiences.</p>
+  <a class="btn" href="#categories">EXPLORE CATALOG</a>
+</section>
+
+<main class="wrap">
+
+<section id="categories">
+  <div class="section-head">
+    <h2>Explore Categories</h2>
+    <p>Choose a collection to explore.</p>
+  </div>
+
+  <div class="category-grid">
+    <a class="category" href="mountain-bikes.html">
+      <b>🚴</b>
+      <strong>Mountain Bikes</strong>
+      <small>Explore collection →</small>
+    </a>
+
+    <a class="category" href="kids-bikes.html">
+      <b>🚲</b>
+      <strong>Kids Bikes</strong>
+      <small>Explore collection →</small>
+    </a>
+
+    <a class="category" href="city-bikes.html">
+      <b>🏙️</b>
+      <strong>City Bikes</strong>
+      <small>Explore collection →</small>
+    </a>
+
+    <a class="category" href="premium-bikes.html">
+      <b>⚡</b>
+      <strong>Premium Bikes</strong>
+      <small>Explore collection →</small>
+    </a>
+  </div>
+</section>
+
+<!-- SHORT MEMBERSHIP PREVIEW: FULL DETAILS ARE ON membership.html -->
+<section class="membership-preview" id="membership">
+  <span class="preview-tag">CYCLE HUB MEMBERSHIP</span>
+  <h2>MORE CARE. MORE RIDES.</h2>
+  <p class="preview-subtitle">
+    Extra care for your bicycle with membership plans from CYCLE HUB.
+  </p>
+
+  <div class="preview-plans">
+    <div class="preview-plan">
+      <h3>BASIC CARE</h3>
+      <strong>FREE</strong>
+      <small>With every new bicycle</small>
+    </div>
+
+    <div class="preview-plan">
+      <h3>REGULAR CARE</h3>
+      <strong>₹199</strong>
+      <small>Per year</small>
+    </div>
+
+    <div class="preview-plan recommended">
+      <h3>PREMIUM CARE</h3>
+      <strong>₹399</strong>
+      <small>Per year</small>
+    </div>
+
+    <div class="preview-plan">
+      <h3>FAMILY CARE</h3>
+      <strong>₹699</strong>
+      <small>Per year</small>
+    </div>
+  </div>
+
+  <p class="preview-note">
+    Four plans. Better bicycle care. Choose the right plan for your needs.
+  </p>
+
+  <a href="membership.html" class="preview-button">
+    VIEW ALL MEMBERSHIP PLANS →
+  </a>
+</section>
+
+<section class="home-products">
+  <div class="section-head">
+    <h2>Latest Bicycles</h2>
+    <p>New arrivals at CYCLE HUB.</p>
+  </div>
+
+  <div id="productsList" class="products">
+    <p class="empty">Loading bicycles...</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>CYCLE HUB</strong>
+  <p>RIDE BETTER. LIVE BETTER.</p>
+  <p>© 2026 CYCLE HUB. All Rights Reserved.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="catalog.js"></script>
+
+<script>
+(function () {
+  const toggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("mainNav");
+
+  if (!toggle || !nav) return;
+
+  function closeMenu() {
+    nav.classList.remove("active");
+    toggle.classList.remove("menu-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation menu");
+  }
+
+  toggle.addEventListener("click", function () {
+    const opened = nav.classList.toggle("active");
+    toggle.classList.toggle("menu-open", opened);
+    toggle.setAttribute("aria-expanded", String(opened));
+    toggle.setAttribute(
+      "aria-label",
+      opened ? "Close navigation menu" : "Open navigation menu"
+    );
+  });
+
+  nav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 700) closeMenu();
+  });
+})();
+</script>
+
+</body>
+</html>
