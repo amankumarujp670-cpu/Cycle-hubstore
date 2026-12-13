@@ -35,6 +35,9 @@
   const money = v =>
     "₹" + Number(v || 0).toLocaleString("en-IN");
 
+  const whatsappNumber = String(cfg.WHATSAPP_NUMBER || "").replace(/\\D/g, "");
+  const validWhatsApp = /^\\d{10,15}$/.test(whatsappNumber);
+
   async function load() {
     try {
       let q = db
@@ -92,9 +95,16 @@
           )
           .join("");
 
-        const image = p.image_url
-          ? `<img loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.name)}">`
-          : "<span>🚲</span>";
+        let safeImageUrl = "";
+        if (p.image_url) {
+          try {
+            const parsedImageUrl = new URL(p.image_url, window.location.href);
+            if (["https:", "http:"].includes(parsedImageUrl.protocol)) safeImageUrl = parsedImageUrl.href;
+          } catch (_) {}
+        }
+        const image = safeImageUrl
+          ? `<img loading="lazy" decoding="async" src="${esc(safeImageUrl)}" alt="${esc(p.name)}">`
+          : "<span aria-hidden=\"true\">🚲</span>";
 
         const mrp =
           p.mrp && Number(p.mrp) > Number(p.price)
@@ -129,13 +139,9 @@
                   : ""
               }
 
-              <a
-                class="product-btn"
-                target="_blank"
-                rel="noopener"
-                href="https://wa.me/${encodeURIComponent(cfg.WHATSAPP_NUMBER || "")}?text=${msg}">
-                ENQUIRE ON WHATSAPP
-              </a>
+              ${validWhatsApp
+                ? `<a class="product-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/${whatsappNumber}?text=${msg}">ENQUIRE ON WHATSAPP</a>`
+                : '<p class="muted">WhatsApp enquiries temporarily unavailable.</p>'}
             </div>
           </article>
         `;
