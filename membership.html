@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYCLE HUB | Membership Plans</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#030B18;
+  --panel:#06152E;
+  --blue:#0B5ED7;
+  --cyan:#00B8FF;
+  --gold:#D4AF37;
+  --white:#fff;
+  --muted:#AAB8CC;
+}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Montserrat,sans-serif;
+}
+
+.mem-wrap {
+  width:min(1180px,92%);
+  margin:auto;
+}
+
+/* HEADER */
+.site-header {
+  background:#06152E;
+  border-bottom:1px solid #19385f;
+  position:relative;
+  z-index:10;
+}
+.header-inner {
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo {
+  color:white;
+  font-size:22px;
+  font-weight:900;
+  text-decoration:none;
+}
+#mainNav {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+#mainNav a {
+  color:white;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:800;
+}
+#mainNav a:hover { color:var(--cyan); }
+
+.menu-toggle {
+  display:none;
+  border:1px solid #315174;
+  color:white;
+  background:#0B1D37;
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* HERO */
+.mem-hero {
+  text-align:center;
+  padding:65px 15px 35px;
+}
+.mem-hero .eyebrow {
+  color:var(--cyan);
+  font-weight:800;
+  letter-spacing:3px;
+  font-size:12px;
+}
+.mem-hero h1 {
+  font-size:clamp(30px,6vw,55px);
+  margin:15px 0;
+  font-weight:900;
+}
+.mem-hero h1 span { color:var(--cyan); }
+.mem-hero p {
+  color:var(--muted);
+  line-height:1.8;
+  max-width:720px;
+  margin:auto;
+  font-size:14px;
+}
+
+/* PLAN CARDS */
+.section-title {
+  text-align:center;
+  font-size:25px;
+  margin:20px 0 25px;
+}
+.plans {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+  padding:25px 0 55px;
+}
+.plan {
+  background:linear-gradient(145deg,#0a1e3d,#061225);
+  border:1px solid #19385f;
+  border-radius:20px;
+  padding:24px 19px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+.plan.featured {
+  border:1px solid var(--gold);
+  box-shadow:0 0 25px #d4af3720;
+}
+.plan-tag {
+  color:var(--cyan);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin-bottom:12px;
+}
+.featured .plan-tag { color:var(--gold); }
+.plan h2 {
+  font-size:20px;
+  margin:0 0 12px;
+}
+.price {
+  font-size:34px;
+  font-weight:900;
+  margin:8px 0;
+}
+.price small {
+  font-size:12px;
+  color:var(--muted);
+  font-weight:500;
+}
+.plan-desc {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  min-height:60px;
+}
+.plan hr {
+  border:0;
+  border-top:1px solid #203653;
+  width:100%;
+  margin:15px 0;
+}
+.benefits {
+  list-style:none;
+  padding:0;
+  margin:0 0 22px;
+  flex:1;
+}
+.benefits li {
+  font-size:12px;
+  color:#e3ebf7;
+  padding:7px 0;
+  line-height:1.5;
+}
+.benefits li::before {
+  content:"✓";
+  color:#00d49a;
+  font-weight:900;
+  margin-right:8px;
+}
+.plan-btn {
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  background:var(--blue);
+  color:white;
+  padding:13px 10px;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.plan-btn:hover { background:var(--cyan); color:#030B18; }
+.featured .plan-btn {
+  background:var(--gold);
+  color:#111;
+}
+
+/* TERMS */
+.rules {
+  background:var(--panel);
+  border:1px solid #19385f;
+  border-radius:16px;
+  padding:24px;
+  margin:10px 0 55px;
+}
+.rules h2 {
+  font-size:21px;
+  margin-top:0;
+}
+.rules p,.rules li {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+.rules strong { color:white; }
+.rules ul { padding-left:20px; }
+
+.charge-table {
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+}
+.charge-table th,
+.charge-table td {
+  border:1px solid #29415f;
+  padding:12px;
+  text-align:left;
+  font-size:12px;
+  line-height:1.6;
+}
+.charge-table th {
+  color:var(--cyan);
+  background:#0B1D37;
+}
+.charge-table td { color:#dce8f6; }
+
+/* CONTACT AND FOOTER */
+.contact {
+  text-align:center;
+  padding:0 15px 55px;
+}
+.contact p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+.contact a {
+  display:inline-block;
+  background:#128C4A;
+  color:white;
+  text-decoration:none;
+  padding:14px 22px;
+  border-radius:10px;
+  font-weight:800;
+  font-size:12px;
+  margin-top:10px;
+}
+.mem-footer {
+  text-align:center;
+  padding:22px;
+  color:var(--muted);
+  border-top:1px solid #19385f;
+  font-size:12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:950px) {
+  .plans { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:700px) {
+  .header-inner { min-height:65px; }
+  .menu-toggle { display:block; }
+  #mainNav {
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:#06152E;
+    border-top:1px solid #19385f;
+    padding:15px 4%;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+  }
+  #mainNav.active { display:flex; }
+}
+@media(max-width:550px) {
+  .mem-hero { padding-top:42px; }
+  .plans { grid-template-columns:1fr; }
+  .plan { padding:23px 20px; }
+  .plan-desc { min-height:0; }
+  .rules { padding:17px; }
+  .charge-table th,.charge-table td {
+    padding:9px 7px;
+    font-size:11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="mem-wrap">
+    <div class="header-inner">
+      <a href="index.html" class="logo">CYCLE HUB</a>
+
+      <button class="menu-toggle" id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false">☰</button>
+
+      <nav id="mainNav">
+        <a href="index.html">HOME</a>
+        <a href="index.html#categories">CATEGORIES</a>
+        <a href="membership.html">MEMBERSHIP</a>
+        <a href="admin.html">ADMIN</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="mem-wrap">
+
+  <section class="mem-hero">
+    <div class="eyebrow">CYCLE HUB MEMBERSHIP</div>
+    <h1>RIDE MORE. <span>WORRY LESS.</span></h1>
+    <p>
+      Choose the right care plan for your bicycle.
+      Enjoy scheduled check-ups, essential adjustments
+      and priority service with CYCLE HUB.
+    </p>
+  </section>
+
+  <h2 class="section-title">Choose Your Membership Plan</h2>
+
+  <section class="plans">
+
+    <!-- BASIC CARE -->
+    <article class="plan">
+      <div class="plan-tag">COMPLIMENTARY PLAN</div>
+      <h2>BASIC CARE</h2>
+      <div class="price">FREE</div>
+      <p class="plan-desc">
+        ₹99 value membership. Free with every new bicycle purchase.
+      </p>
+      <hr>
+      <ul class="benefits">
+        <li>12 months validity</li>
+        <li>2 basic check-ups included</li>
+        <li>Brake inspection</li>
+        <li>Tyre pressure check</li>
+        <li>Chain lubrication</li>
+        <li>Nut-bolt safety inspection</li>
+      </ul>
+      <a class="plan-btn"
+        href="https://wa.me/918404842598?text=I%20want%20to%20know%20about%20Basic%20Care%20Membership">
+        ENQUIRE NOW
+      </a>
+    </article>
+
+    <!-- REGULAR CARE -->
+    <article class="plan">
+      <div class="plan-tag">ESSENTIAL CARE</div>
+      <h2>REGULAR CARE</h2>
+      <div class="price">₹199 <small>/ year</small></div>
+      <p class="plan-desc">
+        Essential scheduled care to keep your bicycle running smoothly.
+      </p>
+      <hr>
+      <ul class="benefits">
+        <li>12 months validity</li>
+        <li>4 scheduled check-ups</li>
+        <li>Brake and chain adjustment</li>
+        <li>Tyre pressure check</li>
+        <li>Nut-bolt tightening</li>
+        <li>Priority service booking</li>
+      </ul>
+      <a class="plan-btn"
+        href="https://wa.me/918404842598?text=I%20want%20Regular%20Care%20Membership">
+        ENQUIRE NOW
+      </a>
+    </article>
+
+    <!-- PREMIUM CARE -->
+    <article class="plan featured">
+      <div class="plan-tag">★ RECOMMENDED</div>
+      <h2>PREMIUM CARE</h2>
+      <div class="price">₹399 <small>/ year</small></div>
+      <p class="plan-desc">
+        More check-ups and additional labour benefits.
+      </p>
+      <hr>
+      <ul class="benefits">
+        <li>12 months validity</li>
+        <li>6 scheduled check-ups</li>
+        <li>Brake and chain adjustment</li>
+        <li>Tyre and safety inspection</li>
+        <li>Priority service</li>
+        <li>Basic labour adjustments included</li>
+        <li>5% discount on eligible paid labour</li>
+      </ul>
+      <a class="plan-btn"
+        href="https://wa.me/918404842598?text=I%20want%20Premium%20Care%20Membership">
+        ENQUIRE NOW
+      </a>
+    </article>
+
+    <!-- FAMILY CARE -->
+    <article class="plan">
+      <div class="plan-tag">FAMILY BENEFITS</div>
+      <h2>FAMILY CARE</h2>
+      <div class="price">₹699 <small>/ year</small></div>
+      <p class="plan-desc">
+        One membership for up to two registered bicycles.
+      </p>
+      <hr>
+      <ul class="benefits">
+        <li>12 months validity</li>
+        <li>Up to 2 bicycles</li>
+        <li>4 check-ups per bicycle</li>
+        <li>Brake and chain adjustment</li>
+        <li>Priority booking</li>
+        <li>10% discount on eligible paid labour</li>
+      </ul>
+      <a class="plan-btn"
+        href="https://wa.me/918404842598?text=I%20want%20Family%20Care%20Membership">
+        ENQUIRE NOW
+      </a>
+    </article>
+
+  </section>
+
+  <h2 class="section-title">Membership Terms & Service Charges</h2>
+
+  <section class="rules">
+    <h2>Important Information</h2>
+
+    <ul>
+      <li>Each membership is valid for <strong>12 months</strong> from its start date.</li>
+      <li>Included check-ups cover basic inspection and the adjustments listed in the selected plan.</li>
+      <li>For Basic Care, the first 2 check-ups are included free of cost.</li>
+      <li>Regular Care includes 4 check-ups and Premium Care includes 6 check-ups during membership validity.</li>
+      <li>Family Care includes 4 check-ups for each of the 2 registered bicycles. Check-ups are tracked separately for each bicycle.</li>
+      <li>Premium and Family labour discounts apply only to eligible paid labour charges.</li>
+      <li><strong>Spare parts, replacements, accessories and major repairs are chargeable separately.</strong></li>
+      <li>Membership benefits apply only to the bicycle(s) registered with CYCLE HUB.</li>
+      <li>Membership is subject to registration and applicable terms at CYCLE HUB.</li>
+    </ul>
+
+    <h2>Service Charges</h2>
+    <table class="charge-table">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Charges</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>First 2 Basic Care check-ups</td>
+          <td>FREE</td>
+        </tr>
+        <tr>
+          <td>Additional Basic Care check-up</td>
+          <td>₹99 each</td>
+        </tr>
+        <tr>
+          <td>Check-ups under paid plans</td>
+          <td>Included within plan limit</td>
+        </tr>
+        <tr>
+          <td>Spare parts and replacements</td>
+          <td>Charged separately</td>
+        </tr>
+        <tr>
+          <td>Major repairs</td>
+          <td>Charged separately</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      Need help choosing a plan? Contact CYCLE HUB before purchasing.
+    </p>
+  </section>
+
+  <section class="contact">
+    <h2>Need Help Choosing?</h2>
+    <p>Our team will help you select the right care plan.</p>
+    <a href="https://wa.me/918404842598?text=Hello%20CYCLE%20HUB%2C%20I%20need%20help%20with%20membership%20plans.">
+      CHAT ON WHATSAPP
+    </a>
+  </section>
+
+</main>
+
+<footer class="mem-footer">
+  © 2026 CYCLE HUB | RIDE BETTER. LIVE BETTER.
+</footer>
+
+<script>
+(function () {
+  const toggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("mainNav");
+
+  if (!toggle || !nav) return;
+
+  function closeMenu() {
+    nav.classList.remove("active");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation menu");
+  }
+
+  toggle.addEventListener("click", function () {
+    const opened = nav.classList.toggle("active");
+    toggle.setAttribute("aria-expanded", String(opened));
+    toggle.setAttribute(
+      "aria-label",
+      opened ? "Close navigation menu" : "Open navigation menu"
+    );
+  });
+
+  nav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 700) closeMenu();
+  });
+})();
+</script>
+
+</body>
+</html>
