@@ -343,7 +343,7 @@
     const purchase = $("mPurchaseDate").value;
 
     const normalizedPhone = phone.length === 12 && phone.startsWith("91") ? phone.slice(2) : phone;
-    if (!memo || !Number.isInteger(line) || line < 1 || !frame || !name || !/^[6-9]\\d{9}$/.test(normalizedPhone) || !purchase) {
+    if (!memo || !Number.isInteger(line) || line < 1 || !frame || !name || !/^[6-9]\d{9}$/.test(normalizedPhone) || !purchase) {
       return say("Enter all required fields and a valid 10-digit Indian mobile number.");
     }
     if (purchase > dateOnly(new Date())) return say("Purchase date cannot be in the future.");
