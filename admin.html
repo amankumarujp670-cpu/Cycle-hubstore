@@ -79,10 +79,10 @@
       <h1>ADMIN PANEL</h1>
 
       <div id="loginBox">
-        <label>Admin Email</label>
+        <label for="adminEmail">Admin Email</label>
         <input id="adminEmail" type="email" placeholder="Admin email" autocomplete="username">
 
-        <label>Password</label>
+        <label for="adminPassword">Password</label>
         <input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password">
 
         <button class="btn" id="loginBtn" type="button">ADMIN LOGIN</button>
@@ -99,13 +99,13 @@
         <h2 id="formTitle">Add New Product</h2>
         <input type="hidden" id="editId">
 
-        <label>Product Name *</label>
+        <label for="pName">Product Name *</label>
         <input id="pName" placeholder="Example: Atlas Goldline">
 
-        <label>Brand</label>
+        <label for="pBrand">Brand</label>
         <input id="pBrand" placeholder="Example: Atlas">
 
-        <label>Category *</label>
+        <label for="pCategory">Category *</label>
         <select id="pCategory">
           <option value="">Select category</option>
           <option>Mountain Bikes</option>
@@ -115,21 +115,21 @@
           <option>Other</option>
         </select>
 
-        <label>Model</label>
+        <label for="pModel">Model</label>
         <input id="pModel" placeholder="Example: Goldline / 26T">
 
-        <label>Selling Price (₹) *</label>
+        <label for="pPrice">Selling Price (₹) *</label>
         <input id="pPrice" type="number" min="0" placeholder="Selling price">
 
-        <label>MRP (₹)</label>
+        <label for="pMrp">MRP (₹)</label>
         <input id="pMrp" type="number" min="0" placeholder="MRP">
 
-        <label>Stock Quantity</label>
+        <label for="pStock">Stock Quantity</label>
         <input id="pStock" type="number" min="0" value="1">
 
-        <label>Choose Product Colours</label>
+        <label id="colorPaletteLabel">Choose Product Colours</label>
 
-        <div class="palette" id="colorPalette">
+        <div class="palette" id="colorPalette" role="group" aria-labelledby="colorPaletteLabel">
           <label class="swatch"><input type="checkbox" value="Black"><span class="swatch-dot" style="background:#111"></span><span>Black</span></label>
           <label class="swatch"><input type="checkbox" value="White"><span class="swatch-dot" style="background:#fff"></span><span>White</span></label>
           <label class="swatch"><input type="checkbox" value="Red"><span class="swatch-dot" style="background:#e53935"></span><span>Red</span></label>
@@ -146,10 +146,10 @@
 
         <input id="pColors" type="hidden" value="">
 
-        <label>Description</label>
+        <label for="pDescription">Description</label>
         <textarea id="pDescription" rows="3" placeholder="Product details"></textarea>
 
-        <label>Product Image (phone gallery)</label>
+        <label for="pImage">Product Image (phone gallery)</label>
         <input id="pImage" type="file" accept="image/*">
         <img id="imagePreview" class="image-preview" alt="Selected product preview">
 
@@ -177,31 +177,31 @@
           </p>
 
           <div class="membership-form">
-            <label>Cash Memo Number *</label>
+            <label for="mMemo">Cash Memo Number *</label>
             <input id="mMemo" placeholder="Example: CH-1025">
 
-            <label>Bicycle Line Number *</label>
+            <label for="mLine">Bicycle Line Number *</label>
             <input id="mLine" type="number" min="1" placeholder="Example: 1">
 
-            <label>Frame Number *</label>
+            <label for="mFrame">Frame Number *</label>
             <input id="mFrame" placeholder="Enter exact frame number stamped on bicycle">
 
-            <label>Customer Name *</label>
+            <label for="mName">Customer Name *</label>
             <input id="mName" placeholder="Customer full name">
 
-            <label>WhatsApp Number *</label>
+            <label for="mPhone">WhatsApp Number *</label>
             <input id="mPhone" inputmode="tel" placeholder="10-digit mobile number">
 
-            <label>Bicycle Brand</label>
+            <label for="mBrand">Bicycle Brand</label>
             <input id="mBrand" placeholder="Brand">
 
-            <label>Bicycle Model</label>
+            <label for="mModel">Bicycle Model</label>
             <input id="mModel" placeholder="Model / size">
 
-            <label>Purchase Date *</label>
+            <label for="mPurchaseDate">Purchase Date *</label>
             <input id="mPurchaseDate" type="date">
 
-            <label>Notes (optional)</label>
+            <label for="mNotes">Notes (optional)</label>
             <textarea id="mNotes" rows="2" placeholder="Any condition or delivery note"></textarea>
 
             <button class="btn" id="createMembershipBtn" type="button">
