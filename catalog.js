@@ -35,8 +35,8 @@
   const money = v =>
     "₹" + Number(v || 0).toLocaleString("en-IN");
 
-  const whatsappNumber = String(cfg.WHATSAPP_NUMBER || "").replace(/\\D/g, "");
-  const validWhatsApp = /^\\d{10,15}$/.test(whatsappNumber);
+  const whatsappNumber = String(cfg.WHATSAPP_NUMBER || "").replace(/\D/g, "");
+  const validWhatsApp = /^\d{10,15}$/.test(whatsappNumber);
 
   async function load() {
     try {
