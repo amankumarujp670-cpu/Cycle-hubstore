@@ -89,8 +89,8 @@
     $("loginBox").classList.add("hidden");
     $("adminBox").classList.remove("hidden");
     say("Welcome to CYCLE HUB Admin.");
-    loadProducts();
-    loadMemberships();
+    loadProducts().catch(error => say("Product loading error: " + error.message));
+    loadMemberships().catch(error => say("Membership loading error: " + error.message));
   }
 
   async function logout() {
@@ -142,8 +142,13 @@
     const category = $("pCategory").value;
     const price = $("pPrice").value;
 
-    if (!name || !category || price === "" || Number(price) < 0) {
-      return say("Enter Product Name, Category and valid Price.");
+    const numericPrice = Number(price);
+    const mrpValue = $("pMrp").value === "" ? null : Number($("pMrp").value);
+    const stockValue = Number($("pStock").value || 0);
+    if (!name || !category || price === "" || !Number.isFinite(numericPrice) || numericPrice < 0 ||
+      (mrpValue !== null && (!Number.isFinite(mrpValue) || mrpValue < numericPrice)) ||
+      !Number.isInteger(stockValue) || stockValue < 0) {
+      return say("Check product name, category, price, MRP and whole-number stock quantity.");
     }
 
     const button = $("saveBtn");
@@ -166,9 +171,8 @@
       }
 
       if (file) {
-        if (!file.type.startsWith("image/")) {
-          throw new Error("Choose an image file.");
-        }
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error("Choose a JPG, PNG or WebP image.");
+        if (file.size > 5 * 1024 * 1024) throw new Error("Image must be 5 MB or smaller.");
 
         const extension = (file.name.split(".").pop() || "jpg")
           .toLowerCase()
@@ -195,9 +199,9 @@
         category,
         model: $("pModel").value.trim(),
         description: $("pDescription").value.trim(),
-        price: Number(price),
-        mrp: $("pMrp").value === "" ? null : Number($("pMrp").value),
-        stock: Math.max(0, Number($("pStock").value || 0)),
+        price: numericPrice,
+        mrp: mrpValue,
+        stock: stockValue,
         colors: selectedColors(),
         is_active: $("pActive").checked,
         image_url: imageUrl,
@@ -338,19 +342,18 @@
     const model = $("mModel").value.trim();
     const purchase = $("mPurchaseDate").value;
 
-    if (
-      !memo || !line || line < 1 || !frame ||
-      !name || phone.length < 10 || !purchase
-    ) {
-      return say("Please fill all required membership fields.");
+    const normalizedPhone = phone.length === 12 && phone.startsWith("91") ? phone.slice(2) : phone;
+    if (!memo || !Number.isInteger(line) || line < 1 || !frame || !name || !/^[6-9]\\d{9}$/.test(normalizedPhone) || !purchase) {
+      return say("Enter all required fields and a valid 10-digit Indian mobile number.");
     }
+    if (purchase > dateOnly(new Date())) return say("Purchase date cannot be in the future.");
 
     const payload = {
       cash_memo_number: memo,
       bicycle_line_no: line,
       frame_number: frame,
       customer_name: name,
-      whatsapp_number: phone,
+      whatsapp_number: normalizedPhone,
       bicycle_brand: brand || null,
       bicycle_model: model || null,
       purchase_date: purchase,
@@ -683,7 +686,7 @@
           ${esc(member.customer_name)} · ${esc(member.membership_id)} ·
           ${remaining > 0 ? remaining + " free check-up(s) remaining" : "₹99 charge applies"}
         </p>
-        <label>Service Date</label>
+        <label for="vDate">Service Date</label>
         <input id="vDate" type="date" value="${dateOnly(new Date())}">
         <label>Service Notes</label>
         <textarea id="vNotes" rows="2" placeholder="Work performed / condition"></textarea>
@@ -704,46 +707,26 @@
   async function saveVisit(member) {
     const button = $("saveVisitBtn");
     button.disabled = true;
-
     try {
-      const { count, error: countError } =
-        await db.from("cycle_hub_service_visits")
-          .select("id", { count: "exact", head: true })
-          .eq("membership_id", member.id);
-
-      if (countError) throw countError;
-
-      const remaining = Math.max(
-        0,
-        Number(member.included_checkups || 2) -
-        Number(member.used_checkups || 0)
-      );
-
-      const isFree = remaining > 0;
-      const payload = {
-        membership_id: member.id,
-        visit_number: Number(count || 0) + 1,
-        service_date: $("vDate").value,
-        service_type: isFree ? "FREE BASIC CHECK-UP" : "PAID BASIC CHECK-UP - ₹99",
-        brake_inspection: $("vBrake").checked,
-        tyre_pressure_check: $("vTyre").checked,
-        chain_lubrication: $("vChain").checked,
-        nut_bolt_check: $("vNut").checked,
-        service_notes: $("vNotes").value.trim() +
-          (isFree ? "" : " | Basic check-up charge: ₹99"),
-        recorded_by: session.user.id
-      };
-
-      const { error } = await db.from("cycle_hub_service_visits").insert(payload);
+      const serviceDate = $("vDate").value;
+      if (!serviceDate) throw new Error("Choose the service date.");
+      if (serviceDate > dateOnly(new Date())) throw new Error("Service date cannot be in the future.");
+      const { data, error } = await db.rpc("record_cycle_hub_service_visit", {
+        p_membership_id: member.id,
+        p_service_date: serviceDate,
+        p_service_notes: $("vNotes").value.trim(),
+        p_brake_inspection: $("vBrake").checked,
+        p_tyre_pressure_check: $("vTyre").checked,
+        p_chain_lubrication: $("vChain").checked,
+        p_nut_bolt_check: $("vNut").checked
+      });
       if (error) throw error;
-
-      say(isFree
-        ? "Free check-up recorded."
+      const result = Array.isArray(data) ? data[0] : data;
+      say(result?.is_free
+        ? "Free check-up recorded. Remaining free check-ups: " + result.remaining_checkups
         : "Paid ₹99 check-up recorded. Please collect the charge from customer.");
-
       await loadMemberships();
       await showServiceHistory(member.id);
-
     } catch (error) {
       say("Service visit error: " + error.message);
     } finally {
@@ -805,12 +788,21 @@ Ride Better. Live Better.`;
       return;
     }
 
-    if (!file.type.startsWith("image/")) {
-      say("Please choose an image file.");
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      say("Please choose a JPG, PNG or WebP image.");
+      $("pImage").value = "";
+      preview.classList.remove("show");
       return;
     }
-
-    preview.src = URL.createObjectURL(file);
+    if (file.size > 5 * 1024 * 1024) {
+      say("Image must be 5 MB or smaller.");
+      $("pImage").value = "";
+      preview.classList.remove("show");
+      return;
+    }
+    if (preview.dataset.objectUrl) URL.revokeObjectURL(preview.dataset.objectUrl);
+    preview.dataset.objectUrl = URL.createObjectURL(file);
+    preview.src = preview.dataset.objectUrl;
     preview.classList.add("show");
   });
 
