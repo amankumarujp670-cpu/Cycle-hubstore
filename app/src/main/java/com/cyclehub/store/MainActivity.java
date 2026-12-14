@@ -7,7 +7,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.print.PrintDocumentAdapter;
-import android.print.PrintManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -16,39 +15,22 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import androidx.activity.OnBackPressedCallback;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.webkit.WebViewAssetLoader;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity {
     private static final String APP_HOST = "appassets.androidplatform.net";
+    private static final int FILE_CHOOSER_REQUEST = 1001;
+
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
-    private ActivityResultLauncher<Intent> fileChooserLauncher;
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        fileChooserLauncher = registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(),
-            result -> {
-                if (filePathCallback == null) return;
-                Uri[] results = WebChromeClient.FileChooserParams.parseResult(
-                    result.getResultCode(), result.getData()
-                );
-                filePathCallback.onReceiveValue(results);
-                filePathCallback = null;
-            }
-        );
 
         webView = new WebView(this);
         setContentView(webView);
-
-        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
+        WebView.setWebViewDebuggingEnabled(BuildConfig.DEBUG);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -114,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
                 }
                 filePathCallback = callback;
                 try {
-                    fileChooserLauncher.launch(params.createIntent());
+                    startActivityForResult(params.createIntent(), FILE_CHOOSER_REQUEST);
                     return true;
                 } catch (ActivityNotFoundException exception) {
                     filePathCallback = null;
@@ -128,18 +110,17 @@ public class MainActivity extends AppCompatActivity {
             openExternal(Uri.parse(url));
         });
 
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                if (webView != null && webView.canGoBack()) {
-                    webView.goBack();
-                } else {
-                    finish();
-                }
-            }
-        });
-
         webView.loadUrl("https://" + APP_HOST + "/assets/site/index.html");
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FILE_CHOOSER_REQUEST && filePathCallback != null) {
+            Uri[] results = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
+        }
     }
 
     private boolean handleNavigation(Uri uri) {
@@ -184,6 +165,15 @@ public class MainActivity extends AppCompatActivity {
                 PrintDocumentAdapter adapter = webView.createPrintDocumentAdapter("CYCLE_HUB");
                 printManager.print("CYCLE HUB", adapter, null);
             });
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView != null && webView.canGoBack()) {
+            webView.goBack();
+        } else {
+            super.onBackPressed();
         }
     }
 
