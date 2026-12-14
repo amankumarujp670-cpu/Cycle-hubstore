@@ -30,7 +30,7 @@ public class MainActivity extends Activity {
 
         webView = new WebView(this);
         setContentView(webView);
-        WebView.setWebViewDebuggingEnabled(BuildConfig.DEBUG);
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
