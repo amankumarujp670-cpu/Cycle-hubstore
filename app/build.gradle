@@ -1,0 +1,50 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.cyclehub.store"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.cyclehub.store"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ""
+            versionNameSuffix "-debug"
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+}
+
+dependencies {
+    implementation "androidx.webkit:webkit:1.12.1"
+}
+
+// Bundle the existing root-level CYCLE HUB website files into the APK.
+tasks.register("copyWebAssets", Copy) {
+    from(rootProject.projectDir) {
+        include "*.html"
+        include "*.css"
+        include "*.js"
+    }
+    into(layout.projectDirectory.dir("src/main/assets/site"))
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(tasks.named("copyWebAssets"))
+}
